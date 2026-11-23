@@ -1,3 +1,4 @@
+// Исправление ошибки CS1022
 using wt_lab6_6minimalapi_vashamirskaya.Data;
 using wt_lab6_6minimalapi_vashamirskaya.Models;
 
