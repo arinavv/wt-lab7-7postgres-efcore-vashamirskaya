@@ -2,7 +2,7 @@
 
 ## Ссылки
 * **Репозиторий:** https://github.com/arinavv/wt-lab6-6minimalapi-vashamirskaya
-* **Опубликованное приложение:** (ссылка появится после публикации на Render)
+* **Опубликованное приложение:** https://wt-lab6-6minimalapi-vashamirskaya.onrender.com
 
 ## Документация API
 
