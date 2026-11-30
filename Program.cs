@@ -11,11 +11,14 @@ var databaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
 if (!string.IsNullOrWhiteSpace(databaseUrl))
 {
     var uri = new Uri(databaseUrl);
-    var userInfo = uri.UserInfo.Split(':');
+    var userInfo = uri.UserInfo.Split(':', 2);
+    var dbPort = uri.Port > 0 ? uri.Port : 5432;
+    var dbName = uri.AbsolutePath.TrimStart('/');
 
-    connectionString = $"Host={uri.Host};Port={uri.Port};Database={uri.AbsolutePath.TrimStart('/')};" +
-                       $"Username={userInfo[0]};Password={Uri.UnescapeDataString(userInfo[1])};" +
-                       "SSL Mode=Require;Trust Server Certificate=true;";
+    connectionString =
+        $"Host={uri.Host};Port={dbPort};Database={dbName};" +
+        $"Username={Uri.UnescapeDataString(userInfo[0])};Password={Uri.UnescapeDataString(userInfo[1])};" +
+        "SSL Mode=Require;Trust Server Certificate=true;";
 }
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -40,7 +43,12 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/", () => "Minimal API работает!");
 
-app.MapGet("/api/info", () => new { Application = "Web Technologies", Technology = "ASP.NET Core Minimal API", Version = "1.0" });
+app.MapGet("/api/info", () => new
+{
+    Application = "Web Technologies",
+    Technology = "ASP.NET Core Minimal API",
+    Version = "1.0"
+});
 
 app.MapGet("/api/accounts", async (string? search, AppDbContext db) =>
 {
@@ -90,25 +98,29 @@ app.MapDelete("/api/accounts/{id}", async (int id, AppDbContext db) =>
     return Results.NoContent();
 });
 
-app.MapGet("/api/accounts/filter", async (AppDbContext db) => {
+app.MapGet("/api/accounts/filter", async (AppDbContext db) =>
+{
     var accounts = await db.Accounts.Where(x => x.Balance > 1000).ToListAsync();
     return Results.Ok(accounts);
 });
 
-app.MapGet("/api/accounts/sorted", async (AppDbContext db) => {
+app.MapGet("/api/accounts/sorted", async (AppDbContext db) =>
+{
     var accounts = await db.Accounts.OrderBy(x => x.Balance).ToListAsync();
     return Results.Ok(accounts);
 });
 
-app.MapGet("/api/accounts/active", async (AppDbContext db) => {
+app.MapGet("/api/accounts/active", async (AppDbContext db) =>
+{
     var accounts = await db.Accounts.Where(x => x.IsActive == true).OrderBy(x => x.OwnerName).ToListAsync();
     return Results.Ok(accounts);
 });
 
-app.MapGet("/api/accounts/credit-vip", async (AppDbContext db) => {
+app.MapGet("/api/accounts/credit-vip", async (AppDbContext db) =>
+{
     var accounts = await db.Accounts.Where(x => x.AccountType == "Кредитный" || x.AccountType == "VIP").ToListAsync();
     return Results.Ok(accounts);
 });
 
 var port = Environment.GetEnvironmentVariable("PORT") ?? "10001";
-app.Run($"http://localhost:{port}");
+app.Run($"http://0.0.0.0:{port}");
