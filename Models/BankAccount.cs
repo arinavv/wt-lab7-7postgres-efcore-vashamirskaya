@@ -8,6 +8,6 @@ public class BankAccount
     public string AccountType { get; set; } = "";
     public bool IsActive { get; set; }
 
-    // Добавленное свойство (Шаг 17)
     public DateTime CreatedAt { get; set; }
+    public string Description { get; set; } = "";
 }

@@ -40,6 +40,10 @@ namespace wt_lab7_7postgres_efcore_vashamirskaya.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
@@ -58,6 +62,7 @@ namespace wt_lab7_7postgres_efcore_vashamirskaya.Migrations
                             AccountType = "Сберегательный",
                             Balance = 1500.75m,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             IsActive = true,
                             OwnerName = "Арина Вашемирская"
                         },
@@ -67,6 +72,7 @@ namespace wt_lab7_7postgres_efcore_vashamirskaya.Migrations
                             AccountType = "Кредитный",
                             Balance = 320.50m,
                             CreatedAt = new DateTime(2026, 1, 2, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "",
                             IsActive = true,
                             OwnerName = "Иван Петров"
                         });
