@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using wt_lab7_7postgres_efcore_vashamirskaya.Data;
 using wt_lab7_7postgres_efcore_vashamirskaya.Models;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
